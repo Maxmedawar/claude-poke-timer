@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="head">
+      <span class="dot" id="statusDot" aria-hidden="true"></span>
+      <h1>Claude Poke Timer</h1>
+    </header>
+
+    <p class="notice" id="notice" hidden></p>
+
+    <div class="controls" id="controls">
+      <label class="row toggle-row">
+        <span>Poke this tab</span>
+        <input type="checkbox" id="enabled" />
+      </label>
+
+      <label class="row">
+        <span>Every (minutes)</span>
+        <input type="number" id="interval" min="1" step="1" value="10" />
+      </label>
+
+      <label class="row col">
+        <span>Message</span>
+        <textarea id="message" rows="2" placeholder="check in"></textarea>
+      </label>
+
+      <button id="pokeNow" class="poke-now" type="button">Poke now</button>
+
+      <div class="stats">
+        <div class="stat">
+          <span class="k">Next poke</span>
+          <span class="v" id="countdown">—</span>
+        </div>
+        <div class="stat">
+          <span class="k">Last poke</span>
+          <span class="v" id="lastPoke">never</span>
+        </div>
+        <div class="stat">
+          <span class="k">Total pokes</span>
+          <span class="v" id="pokeCount">0</span>
+        </div>
+        <div class="stat">
+          <span class="k">Last status</span>
+          <span class="v" id="lastStatus">—</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
